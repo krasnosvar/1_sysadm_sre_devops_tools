@@ -1,0 +1,35 @@
+{
+  "ignition": {
+    "version": "3.1.0"
+  },
+  "passwd": {
+    "users": [
+      {
+        "name": "core",
+        "sshAuthorizedKeys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExamplePublicKeyReplaceBeforeProvisioning core@example.invalid"
+        ]
+      },
+      {
+        "groups": [
+          "sudo"
+        ],
+        "name": "admin",
+        "sshAuthorizedKeys": [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExamplePublicKeyReplaceBeforeProvisioning admin@example.invalid"
+        ]
+      }
+    ]
+  },
+  "storage": {
+    "files": [
+      {
+        "path": "/etc/hostname",
+        "contents": {
+          "source": "data:,coreos-test"
+        },
+        "mode": 420
+      }
+    ]
+  }
+}

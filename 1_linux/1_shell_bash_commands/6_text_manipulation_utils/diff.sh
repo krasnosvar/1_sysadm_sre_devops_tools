@@ -1,0 +1,46 @@
+#diff output of two commands
+diff <(host 10.0.162.4) <(host 10.0.162.5)
+
+
+#Compare line by line
+#diff -y Dockerfile Dockerfile_test_diff 
+FROM alpine:latest                                              FROM alpine:latest
+LABEL authors="dev1@example.com"                              | LABEL authors="dev2@example.org"
+
+RUN apk add --no-cache \                                        RUN apk add --no-cache \
+    openssh-client \                                                openssh-client \
+    sshpass \                                                       sshpass \
+    rsync \                                                         rsync \
+    python3 \                                                       python3 \
+    build-base \                                                    build-base \
+    python3-dev \                                                   python3-dev \
+    libffi-dev \                                                    libffi-dev \
+    openssl-dev \                                                   openssl-dev \
+    curl \                                                          curl \
+    tzdata \                                                        tzdata \
+&& pip3 install --upgrade --no-cache-dir pip \                  && pip3 install --upgrade --no-cache-dir pip \
+&& pip3 install --no-cache-dir ansible-lint \                   && pip3 install --no-cache-dir ansible-lint \
+&& apk del \                                                    && apk del \
+    python3-dev \                                                   python3-dev \
+    libffi-dev \                                                    libffi-dev \
+    build-base \                                                    build-base \
+    openssl-dev \                                                   openssl-dev \
+    gcc \                                                           gcc \
+    musl-dev \                                                      musl-dev \
+    linux-headers \                                                 linux-headers \
+    build-base \                                                    build-base \
+    g++ \                                                           g++ \
+&& rm -rf /var/cache/* && rm -rf /root/.cache/*                 && rm -rf /var/cache/* && rm -rf /root/.cache/*
+RUN if [ ! -e /usr/bin/pip ]; then ln -s /usr/bin/pip3 /usr/b   RUN if [ ! -e /usr/bin/pip ]; then ln -s /usr/bin/pip3 /usr/b
+if [[ ! -e /usr/bin/python ]]; then ln -sf /usr/bin/python3 /   if [[ ! -e /usr/bin/python ]]; then ln -sf /usr/bin/python3 /
+
+#With -q flag it will simply say whether files differ or not 
+#diff -q Dockerfile Dockerfile_test_diff 
+Files Dockerfile and Dockerfile_test_diff differ
+
+#Show differing lines
+#diff Dockerfile Dockerfile_test_diff 
+2c2
+< LABEL authors="dev1@example.com"
+---
+> LABEL authors="dev2@example.org"

@@ -1,0 +1,30 @@
+# Pinned user-space CLI binaries for Fedora x86_64 (~/.local/bin, no root).
+# Verified with sha256sum before extraction or execution.
+#
+# Columns (pipe-delimited):
+#   1. name    - binary name in ~/.local/bin
+#   2. version - upstream release tag
+#   3. format  - raw | targz | zip
+#   4. member  - archive member path
+#   5. url     - HTTPS download URL (x86_64)
+#   6. sha256  - 64-hex SHA-256 digest
+#
+# Note: for declarative Cosign / SLSA provenance checks and per-project
+# version pinning, consider Aqua: https://aquaproj.github.io/
+
+kubectl|v1.37.4|raw|kubectl|https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl|dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8
+terragrunt|v1.2.4|raw|terragrunt|https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_linux_amd64|333353b0cf5de257062f8794028f6dafe3c321782776b3ae8462954afa740bf7
+tflint|v0.66.0|zip|tflint|https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_amd64.zip|22be11cadc25cd02401e94c0ccc91aa63467debb8485c2a755d98f4c0a9d1e2e
+stern|v1.35.0|targz|stern|https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_linux_amd64.tar.gz|03729b01a8fcfab25f6ea53389bd38bc37400ff86d90cd2dcda541f248cf843e
+dive|v0.13.1|targz|dive|https://github.com/wagoodman/dive/releases/download/v0.13.1/dive_0.13.1_linux_amd64.tar.gz|0970549eb4a306f8825a84145a2534153badb4d7dcf3febd1967c706367c3d0e
+lazydocker|v0.25.2|targz|lazydocker|https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Linux_x86_64.tar.gz|0d9dbfc26068b218e7ed84b104748cadc6e3cf733c0afd35465306fb39b9523c
+kind|v0.33.0|raw|kind|https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64|aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
+krew|v0.5.0|targz|./krew-linux_amd64|https://github.com/kubernetes-sigs/krew/releases/download/v0.5.0/krew-linux_amd64.tar.gz|5d5a221fffdf331d1c5c68d9917530ecd102e0def5b5a6d62eeed1c404efb28a
+kubectl-node_shell|v1.12.0|raw|kubectl-node_shell|https://raw.githubusercontent.com/kvaps/kubectl-node-shell/659bda302d07bcb9ba9c688fbae9dc23944a15e4/kubectl-node_shell|d8cea548dcf213cf96a8e404526d8f8d31b2f658393add6c8f9a9e8d0ec9aac9
+kops|v1.37.0|raw|kops|https://github.com/kubernetes/kops/releases/download/v1.37.0/kops-linux-amd64|5a76fc85ab2adae61c6331cbbcb1f3ad459584dfc34e80969ea6c7851a723c84
+aws-iam-authenticator|v0.7.25|raw|aws-iam-authenticator|https://github.com/kubernetes-sigs/aws-iam-authenticator/releases/download/v0.7.25/aws-iam-authenticator_0.7.25_linux_amd64|c9fea917388c9d629425220269a638ece73ce28fa7293f535f70e80912b21972
+sops|v3.13.3|raw|sops|https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64|e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b
+helmfile|v1.9.0|targz|helmfile|https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_amd64.tar.gz|8508bb7791ec5e934810f41f5d4919677819723499153245d182294c103ba563
+istioctl|1.32.1|targz|istioctl|https://github.com/istio/istio/releases/download/1.32.1/istioctl-1.32.1-linux-amd64.tar.gz|a658dc3b11cfcf765f4c7511a4be6783330825d19c16c2d518cdba6d7d9575ad
+grpcurl|v1.9.4|targz|grpcurl|https://github.com/fullstorydev/grpcurl/releases/download/v1.9.4/grpcurl_1.9.4_linux_x86_64.tar.gz|97e13d58d2733a0e62cd2571d1d5f0c02823f0d25282f08bddedf1ad9c5d1736
+k6|v2.4.0|targz|k6-v2.4.0-linux-amd64/k6|https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz|5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87

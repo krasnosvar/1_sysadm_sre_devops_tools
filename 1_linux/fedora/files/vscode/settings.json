@@ -1,0 +1,117 @@
+{
+  // =========================================================================
+  // VS Code / VSCodium Go & DevOps IDE Configuration
+  // =========================================================================
+
+  // --- 1. UI & UX ---
+  "workbench.colorTheme": "Visual Studio Light",
+  "workbench.editor.titleScrollbarSizing": "large",
+  "workbench.iconTheme": "vscode-icons",
+  "redhat.telemetry.enabled": false,
+  "editor.stickyScroll.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": true,
+  "editor.renderWhitespace": "selection",
+  "editor.minimap.enabled": false,
+  "editor.cursorSmoothCaretAnimation": "on",
+
+  // --- 2. Scrollbars ---
+  "editor.scrollbar.verticalScrollbarSize": 50,
+  "editor.scrollbar.horizontal": "visible",
+  "editor.scrollbar.horizontalScrollbarSize": 30,
+  "editor.scrollbar.vertical": "visible",
+
+  // --- 3. Terminal & Fonts ---
+  "terminal.integrated.fontFamily": "Menlo for Powerline",
+  "terminal.integrated.fontWeightBold": "bold",
+  "terminal.integrated.enableMultiLinePasteWarning": false,
+  "editor.fontLigatures": true,
+
+  // =========================================================================
+  // Go Language Support
+  // =========================================================================
+
+  // 1. Language Server & Formatting
+  "go.useLanguageServer": true,
+  "go.formatTool": "gofumpt",
+  "go.lintTool": "golangci-lint",
+  "go.lintOnSave": "workspace",
+  "go.toolsManagement.autoUpdate": true,
+  "go.survey.prompt": false,
+
+  // 2. Editor Actions on Save
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.fixAll": "explicit"
+  },
+  "editor.semanticHighlighting.enabled": true,
+
+  // 3. Autocomplete & Snippets
+  "go.useCodeSnippetsOnFunctionSuggest": true,
+  "editor.snippetSuggestions": "bottom",
+  "go.templateAutoImports": false,
+  "go.addTags": {
+    "tags": "json",
+    "options": "json=omitempty",
+    "promptForTags": false
+  },
+
+  // 4. Inlay Hints
+  "editor.inlayHints.enabled": "onUnlessPressed",
+  "go.inlayHints.parameterNames": true,
+  "go.inlayHints.variableTypes": true,
+  "go.inlayHints.constantValues": true,
+  "go.inlayHints.compositeLiteralTypes": true,
+  "go.inlayHints.compositeLiteralFields": true,
+  "go.inlayHints.functionTypeParameters": true,
+  "go.inlayHints.assignVariableTypes": true,
+
+  // 5. Gopls Static Analysis
+  "go.goplsOptions": {
+    "formatting.gofumpt": true,
+    "ui.completion.usePlaceholders": true,
+    "ui.semanticTokens": true,
+    "ui.diagnostic.staticcheck": true,
+    "ui.navigation.importShortcut": "Definition",
+    "hoverKind": "FullDocumentation",
+    "diagnosticDelay": "100ms",
+    "analyses": {
+      "nilness": true,
+      "shadow": true,
+      "unusedparams": true,
+      "unusedwrite": true,
+      "useany": true,
+      "fieldalignment": true,
+      "nonewvars": true,
+      "nillesslen": true
+    }
+  },
+
+  // 6. Test, Build & Coverage
+  "go.testFlags": ["-v", "-race"],
+  "go.testTimeout": "30s",
+  "go.coverOnSave": true,
+  "go.coverageOptions": "showUncoveredCodeOnly",
+  "go.testExplorer.enable": true,
+
+  // 7. Navigation
+  "editor.gotoLocation.multipleDefinitions": "peek",
+  "editor.gotoLocation.multipleImplementations": "peek",
+  "editor.gotoLocation.multipleTypeDefinitions": "peek",
+  "editor.peekWidget.sticky": true,
+
+  // --- File-Type Overrides ---
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "always"
+    },
+    "editor.defaultFormatter": "golang.go"
+  },
+  "[dockercompose]": {
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "errorLens.enabledDiagnosticLevels": ["error", "warning"]
+}
