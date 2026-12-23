@@ -169,7 +169,7 @@ jobs:
         run: |
           python -m pip install PyYAML boto3 cryptography minio privatebinapi psycopg2-binary ruff
           python -m compileall -q 1_linux/3_scripts_bash_python/python
-          ruff check \
+          ruff check --target-version py310 \
             1_linux/fedora/update_tools_lock.py \
             1_linux/3_scripts_bash_python/python/yaml_set.py \
             1_linux/3_scripts_bash_python/python/json_log_summary.py \
