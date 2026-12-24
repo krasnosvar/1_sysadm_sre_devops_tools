@@ -357,7 +357,6 @@ $LanguageEditorPackages = @(
     'go',
     'golangci-lint',
     'rustup',
-    'openjdk',
     'neovim',
     'vscodium',
     'vscode',
@@ -419,7 +418,6 @@ Update-UserPath
 $Extensions = @(
     'ms-python.python',
     'golang.Go',
-    'redhat.java',
     'redhat.vscode-yaml',
     'ms-azuretools.vscode-docker',
     'ms-kubernetes-tools.vscode-kubernetes-tools',

@@ -20,8 +20,7 @@ fi
 
 if command -v brew >/dev/null 2>&1; then
   brew_prefix="$(brew --prefix)"
-  export PATH="$brew_prefix/opt/libpq/bin:$brew_prefix/opt/openjdk/bin:$PATH"
-  export CPPFLAGS="-I$brew_prefix/opt/openjdk/include${CPPFLAGS:+ $CPPFLAGS}"
+  export PATH="$brew_prefix/opt/libpq/bin:$PATH"
   unset brew_prefix
 fi
 

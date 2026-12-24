@@ -149,7 +149,6 @@ cat <<'EOF'
   golangci-lint             https://golangci-lint.run/usage/install/
   protobuf / gRPC (Go)      https://grpc.io/docs/languages/go/
   Graphviz (go pprof)       https://graphviz.org/documentation/
-  Java (OpenJDK)            https://docs.oracle.com/en/java/javase/
   Neovim / LazyVim          https://neovim.io/doc/  |  https://www.lazyvim.org
   Rust / rustup / cargo     https://doc.rust-lang.org/book/  |  https://rustup.rs
 

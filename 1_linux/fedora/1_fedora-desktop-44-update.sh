@@ -21,7 +21,7 @@ set -euo pipefail
 #   08. DATABASE TOOLS           - psql/mysql/sqlite, pgcli/usql, DBeaver
 #   09. DEVOPS & CLOUD           - OpenTofu, Docker CE + Podman, K8s, AWS, Helm
 #   10. ARDUINO & ELECTRONICS    - Arduino IDE 2, minicom, esptool
-#   11. PROGRAMMING LANGUAGES    - Node, Python/uv, Ruby, Go, Java, Rust, Nvim
+#   11. PROGRAMMING LANGUAGES    - Node, Python/uv, Ruby, Go, Rust, Nvim
 #   12. TESTING & COLLABORATION  - httpie, k6, grpcurl, Insomnia, Slack, Zoom
 # =============================================================================
 
@@ -226,7 +226,6 @@ dnf_install_if_missing \
   python3 uv pipx vim neovim \
   golang golangci-lint protobuf-compiler \
   golang-google-protobuf golang-google-grpc graphviz \
-  java-25-openjdk-devel \
   ruby ruby-devel rubygems \
   gcc gcc-c++ make openssl-devel pkgconf-pkg-config rustup
 ensure_fedora_nodejs

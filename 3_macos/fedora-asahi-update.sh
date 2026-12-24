@@ -117,7 +117,6 @@ codium --install-extension ms-toolsai.jupyter
 codium --install-extension redhat.vscode-yaml
 codium --install-extension ms-azuretools.vscode-docker
 codium --install-extension ms-kubernetes-tools.vscode-kubernetes-tools
-codium --install-extension redhat.java
 codium --install-extension eamodio.gitlens
 codium --install-extension gitlab.gitlab-workflow
 codium --install-extension hashicorp.terraform

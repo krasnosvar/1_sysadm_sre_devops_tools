@@ -27,7 +27,7 @@ used only where required by the OS, while user applications install into
 - **Base OS & Container Runtimes (`sudo dnf`):**
   Signed Fedora packages (`opentofu`, `lazygit`, `k9s`, `trivy`,
   `go-task`, `helm`, `kustomize`, `uv`, `pipx`, `awscli2`, `gh`,
-  `golang`, `rustup`, OpenJDK 25), network/hardware diagnostics, and
+  `golang`, `rustup`), network/hardware diagnostics, and
   Docker CE (`docker-ce`, `buildx`, `compose`) alongside rootless
   `podman` (without `podman-docker`, so both runtimes coexist without
   binary or socket conflicts).

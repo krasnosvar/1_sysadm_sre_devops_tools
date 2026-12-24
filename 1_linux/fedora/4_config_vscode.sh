@@ -80,7 +80,6 @@ log "======================================================================"
 extensions=(
   ms-python.python
   golang.Go
-  redhat.java
   mathiasfrohlich.kotlin
   redhat.vscode-yaml
   ms-azuretools.vscode-docker
