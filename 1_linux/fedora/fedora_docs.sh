@@ -165,6 +165,7 @@ cat <<'EOF'
   Codex CLI                 https://github.com/openai/codex
   Gemini CLI                https://github.com/google-gemini/gemini-cli
   Antigravity CLI           https://antigravity.google/docs/getting-started?tab=cli
+  Antigravity App & IDE     https://antigravity.google/download/?os=linux
   Aider                     https://aider.chat/docs/
   Goose                     https://block.github.io/goose/docs/
   OpenCode                  https://opencode.ai/docs

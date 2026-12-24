@@ -36,10 +36,10 @@
     основной скрипт; `choco.ps1` - только для системных пакетов с UAC.
 - Никаких `curl | bash`, `curl | sudo tar/tee`, `snap install --classic`,
   `--trusted-host`, прав `0644` на `mcp.json` и персональных путей/ключей
-  в скриптах (контролируется `.github/workflows/validate.yml`).
-  Единственное исключение `gpgcheck=0` - официальный `antigravity.repo`
-  (Google пока не публикует RPM GPG-ключ пакета; репозиторий явно
-  подсвечивается аудитом `6_check_security.sh`).
+  в скриптах (контролируется `.github/workflows/validate.yml`). Все
+  сторонние системные RPM-репозитории обязаны иметь `gpgcheck=1`
+  (проверяется аудитом `6_check_security.sh`); Google Antigravity App и
+  Antigravity IDE ставятся rootless в `~/Applications`.
 
 ## Справочник команд (`1_shell_bash_commands/`)
 

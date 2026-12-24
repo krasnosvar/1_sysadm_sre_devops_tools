@@ -67,6 +67,7 @@ used only where required by the OS, while user applications install into
 - [`lib_fedora_setup.sh`](lib_fedora_setup.sh) - shared idempotent
   helpers (`dnf_install_if_missing`, `flatpak_user_install_if_missing`,
   `install_locked_tool`, `verify_tools_lock_file`, `install_v2rayn_user`,
+  `install_antigravity_app_user`, `install_antigravity_ide_user`,
   `install_krew_plugins`, `install_helm_plugins`, user font and
   toolchain helpers).
 - [`2_config_zsh.sh`](2_config_zsh.sh) - Zsh, Oh My Zsh,
@@ -77,13 +78,14 @@ used only where required by the OS, while user applications install into
 - [`3_config_nvim.sh`](3_config_nvim.sh) - Neovim + LazyVim setup in
   `~/.config/nvim`; preserves existing configurations.
 - [`4_config_vscode.sh`](4_config_vscode.sh) - VSCodium and VS Code via
-  user Flatpak, Zed in `~/.local`, Cursor/Windsurf/Google Antigravity
-  RPMs, shared `settings.json`, extensions, `~/AGENTS.md` (`0644`), and
+  user Flatpak, Zed and Google Antigravity IDE in user-space (`~/.local`
+  and `~/Applications/antigravity-ide`), signed Cursor/Windsurf RPMs,
+  shared `settings.json`, extensions, `~/AGENTS.md` (`0644`), and
   owner-only `~/.cursor/mcp.json` (`0600`).
 - [`5_ai_tools.sh`](5_ai_tools.sh) - AI coding CLIs (`claude`, `codex`,
   `gemini`, `qwen`, `crush`, `agy`, `aider`, `opencode`, `goose`,
-  `lms`), user agent plugins, Warp, LM Studio launcher, and AnythingLLM
-  AppImage.
+  `lms`), user agent plugins, Warp, Google Antigravity AppImage & IDE,
+  LM Studio launcher, and AnythingLLM AppImage.
 - [`6_check_security.sh`](6_check_security.sh) - read-only workstation
   security audit (no `sudo`, no writes): checks `tools.lock` digests,
   stale `/usr/local/bin` root binaries, `0700`/`0600` secret

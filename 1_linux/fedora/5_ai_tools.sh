@@ -139,20 +139,22 @@ fi
 
 require_fedora_x86_64
 log "Installing base dependencies from signed Fedora repositories"
-dnf_install_if_missing curl ca-certificates gnupg2 git jq pipx uv python3
+dnf_install_if_missing curl ca-certificates gnupg2 git jq tar pipx uv python3
 ensure_fedora_nodejs
 
-log "Configuring AI editor RPM repositories"
+log "Configuring signed AI editor RPM repositories (Cursor, Windsurf)"
 configure_ai_ide_rpm_repos
 
-log "Installing AI IDEs (cursor, windsurf, antigravity)"
+log "Installing AI IDEs & Antigravity desktop apps"
 dnf_status=0
 sudo dnf check-update || dnf_status=$?
 case "$dnf_status" in
   0|100) ;; # 100 means updates are available.
   *) die "dnf check-update failed (exit $dnf_status)" ;;
 esac
-dnf_install_if_missing cursor windsurf antigravity
+dnf_install_if_missing cursor windsurf
+install_antigravity_app_user
+install_antigravity_ide_user
 
 log "Configuring npm global installs for the current user"
 ensure_npm_user_prefix "$HOME/.local"

@@ -3,8 +3,9 @@
 #
 # Rootless-first where available:
 #   - VSCodium and VS Code install via user Flatpak (no root/sudo)
-#   - Zed installs into ~/.local via download-then-run helper (no curl | sh)
-#   - Cursor, Windsurf, and Google Antigravity install via RPM packages
+#   - Zed and Google Antigravity IDE install in user-space (~/.local,
+#     ~/Applications/antigravity-ide) without root
+#   - Cursor and Windsurf install via signed RPM packages (gpgcheck=1)
 #   - Distributes settings.json, extensions, ~/AGENTS.md (0644), and owner-only
 #     ~/.cursor/mcp.json (0600)
 
@@ -25,13 +26,13 @@ log "1. Installing Editors & IDEs"
 log "======================================================================"
 
 # Rootless user Flatpaks for VS Code & VSCodium
-dnf_install_if_missing flatpak
+dnf_install_if_missing flatpak curl jq tar
 flatpak_harden_user_overrides
 flatpak_user_install_if_missing flathub \
   com.vscodium.codium \
   com.visualstudio.code
 
-# AI IDE forks (Cursor, Windsurf, Antigravity)
+# AI IDE forks (signed Cursor & Windsurf RPMs + user-space Antigravity IDE)
 configure_ai_ide_rpm_repos
 dnf_status=0
 sudo dnf check-update || dnf_status=$?
@@ -39,7 +40,8 @@ case "$dnf_status" in
   0|100) ;;
   *) die "dnf check-update failed (exit $dnf_status)" ;;
 esac
-dnf_install_if_missing cursor windsurf antigravity
+dnf_install_if_missing cursor windsurf
+install_antigravity_ide_user
 
 # Zed - installs into ~/.local without root
 if command -v zed >/dev/null 2>&1; then
@@ -60,7 +62,7 @@ if [ -f "$SETTINGS_FILE" ]; then
     "$HOME/.config/Code/User" \
     "$HOME/.config/VSCodium/User" \
     "$HOME/.config/Cursor/User" \
-    "$HOME/.config/Antigravity/User" \
+    "$HOME/.config/Antigravity IDE/User" \
     "$HOME/.config/Windsurf/User" \
     "$HOME/.codeium/windsurf/User" \
     "$HOME/.var/app/com.visualstudio.code/config/Code/User" \
@@ -102,7 +104,7 @@ extensions=(
   esbenp.prettier-vscode
 )
 
-for ideEditor in code codium cursor windsurf antigravity; do
+for ideEditor in code codium cursor windsurf antigravity-ide; do
   if command -v "$ideEditor" >/dev/null 2>&1; then
     log "Installing extensions via $ideEditor..."
     for ext in "${extensions[@]}"; do

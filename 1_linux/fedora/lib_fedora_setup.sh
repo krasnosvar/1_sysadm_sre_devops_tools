@@ -650,13 +650,157 @@ autorefresh=1
 gpgcheck=1
 gpgkey=https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/yum/RPM-GPG-KEY-windsurf
 EOF
+}
 
-  # Google currently documents antigravity-rpm with gpgcheck=0.
-  sudo_write_file_if_changed /etc/yum.repos.d/antigravity.repo <<'EOF'
-[antigravity-rpm]
-name=Antigravity RPM Repository
-baseurl=https://us-central1-yum.pkg.dev/projects/antigravity-auto-updater-dev/antigravity-rpm
-enabled=1
-gpgcheck=0
+install_antigravity_app_user() {
+  local app_dir="$HOME/Applications"
+  local appimage="$app_dir/Antigravity.AppImage"
+  local marker="$app_dir/.antigravity-app-version"
+  local icon_dir="$HOME/.local/share/icons/hicolor/512x512/apps"
+  local icon_path="$icon_dir/antigravity-app.png"
+  local releases_url="https://antigravity.google/api/releases.json"
+  local dl_page="https://antigravity.google/download/?os=linux"
+  local latest_ver app_url tmp_file work icon_src cmd
+
+  for cmd in curl jq; do
+    require_cmd "$cmd"
+  done
+  ensure_local_bin_path "$HOME/.local/bin"
+
+  latest_ver="$(
+    curl --proto '=https' --tlsv1.2 -fsSL "$releases_url" \
+      | jq -r '.latest.hub.version // empty'
+  )"
+
+  if [ -x "$appimage" ] && [ -n "$latest_ver" ] \
+    && [ "$(cat "$marker" 2>/dev/null || true)" = "$latest_ver" ]; then
+    log "Antigravity App $latest_ver already installed in $appimage"
+  else
+    app_url="$(
+      curl --proto '=https' --tlsv1.2 -fsSL "$dl_page" \
+        | grep -oE \
+          'https://[^"'\'' <>]+/linux-x64/Antigravity\.AppImage' \
+        | head -1 || true
+    )"
+    [ -n "$app_url" ] \
+      || die "Could not resolve Antigravity.AppImage URL from $dl_page"
+
+    mkdir -p "$app_dir" "$icon_dir" "$HOME/.local/share/applications"
+    tmp_file="$(mktemp)"
+    log "Downloading Antigravity App (${latest_ver:-latest}) -> $appimage"
+    if ! curl --proto '=https' --tlsv1.2 -fL "$app_url" -o "$tmp_file"; then
+      rm -f "$tmp_file"
+      die "Failed to download Antigravity App: $app_url"
+    fi
+    install -m 0755 "$tmp_file" "$appimage"
+    rm -f "$tmp_file"
+    [ -n "$latest_ver" ] && printf '%s\n' "$latest_ver" > "$marker"
+
+    work="$(mktemp -d)"
+    if (cd "$work" && "$appimage" --appimage-extract "usr/share/icons/*" \
+      >/dev/null 2>&1); then
+      icon_src="$(
+        find "$work/squashfs-root" -type f -name 'antigravity-app.png' \
+          2>/dev/null | head -1 || true
+      )"
+      if [ -n "$icon_src" ]; then
+        install -m 0644 "$icon_src" "$icon_path"
+      fi
+    fi
+    rm -rf "$work"
+  fi
+
+  ln -sfn "$appimage" "$HOME/.local/bin/antigravity-app"
+  mkdir -p "$HOME/.local/share/applications"
+  write_file_if_changed \
+    "$HOME/.local/share/applications/antigravity-app.desktop" 0755 <<EOF
+[Desktop Entry]
+Version=1.0
+Name=Antigravity App
+GenericName=Agentic Desktop Application
+Comment=Google Antigravity - Agentic Desktop Application
+Exec=$appimage --no-sandbox --ozone-platform-hint=auto %U
+Terminal=false
+Type=Application
+Icon=${icon_path}
+StartupWMClass=antigravity-app
+MimeType=x-scheme-handler/antigravity;
+Categories=Development;IDE;
 EOF
+  update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+}
+
+install_antigravity_ide_user() {
+  local ide_dir="$HOME/Applications/antigravity-ide"
+  local product_json="$ide_dir/resources/app/product.json"
+  local releases_url="https://antigravity.google/api/releases.json"
+  local dl_page="https://antigravity.google/download/?os=linux"
+  local latest_ver current_ver tar_url tmp_dir unpacked cmd
+
+  for cmd in curl jq tar; do
+    require_cmd "$cmd"
+  done
+  ensure_local_bin_path "$HOME/.local/bin"
+
+  latest_ver="$(
+    curl --proto '=https' --tlsv1.2 -fsSL "$releases_url" \
+      | jq -r '.latest.ide.version // empty'
+  )"
+  current_ver=""
+  if [ -f "$product_json" ]; then
+    current_ver="$(jq -r '.ideVersion // empty' "$product_json" 2>/dev/null \
+      || true)"
+  fi
+
+  if [ -x "$ide_dir/bin/antigravity-ide" ] && [ -n "$latest_ver" ] \
+    && [ "$current_ver" = "$latest_ver" ]; then
+    log "Antigravity IDE $latest_ver already installed in $ide_dir"
+  else
+    tar_url="$(
+      curl --proto '=https' --tlsv1.2 -fsSL "$dl_page" \
+        | grep -oE \
+          'https://[^"'\'' <>]+/linux-x64/Antigravity%20IDE\.tar\.gz' \
+        | head -1 || true
+    )"
+    [ -n "$tar_url" ] \
+      || die "Could not resolve Antigravity IDE tar.gz URL from $dl_page"
+
+    tmp_dir="$(mktemp -d)"
+    log "Downloading Antigravity IDE (${latest_ver:-latest}) -> $ide_dir"
+    if ! curl --proto '=https' --tlsv1.2 -fL "$tar_url" \
+      -o "$tmp_dir/ide.tar.gz"; then
+      rm -rf "$tmp_dir"
+      die "Failed to download Antigravity IDE: $tar_url"
+    fi
+    mkdir -p "$tmp_dir/extract" "$HOME/Applications"
+    tar -xzf "$tmp_dir/ide.tar.gz" -C "$tmp_dir/extract"
+    unpacked="$(
+      find "$tmp_dir/extract" -mindepth 1 -maxdepth 1 -type d | head -1
+    )"
+    [ -n "$unpacked" ] || {
+      rm -rf "$tmp_dir"
+      die "Unexpected Antigravity IDE archive layout"
+    }
+    rm -rf "$ide_dir"
+    mv "$unpacked" "$ide_dir"
+    rm -rf "$tmp_dir"
+  fi
+
+  ln -sfn "$ide_dir/bin/antigravity-ide" "$HOME/.local/bin/antigravity-ide"
+  mkdir -p "$HOME/.local/share/applications"
+  write_file_if_changed \
+    "$HOME/.local/share/applications/antigravity-ide.desktop" 0755 <<EOF
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Antigravity IDE
+Comment=Google Antigravity Agentic IDE
+Exec=$ide_dir/antigravity-ide --no-sandbox --ozone-platform-hint=auto %U
+Icon=$ide_dir/resources/app/resources/linux/code.png
+Terminal=false
+Categories=Development;IDE;
+MimeType=text/plain;inode/directory;x-scheme-handler/antigravity-ide;
+StartupWMClass=Antigravity
+EOF
+  update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 }
